@@ -112,34 +112,38 @@ Section 4 : ch12  ‘Cloning TestSuite and TestCases’
     2. hur man importerar ett existerande projekt till ditt workspace
 
 **section 4 : ch14 : Running a Mock-service (might come in handy when the real service is down)**
+
     1. What is a mock-service
     2. How to start a mock-service
     3. Host to call a mock-service
 
 Lokalisera filen på kursidan under ‘Resources’ ladda ned filen. En ZIP-fil
 → file, import packed projects 
- I projektet så finns en ‘Mockservice’ , högerklicka och välj ‘Start Minimized’
+ 
+I projektet så finns en ‘Mockservice’ , högerklicka och välj ‘Start Minimized’
+
 Nu har du 2 projekt I ditt workspace
+
     1. ‘Banking Project’ : Med dina TestSuites och TestCases
-    2. ‘ Mock Services’  : här har du startat upp en mockservice.
+    2. ‘Mock Services’  : här har du startat upp en mockservice.
 
-Gå till bank-projektet och test ‘55010111’
-    • öppna första test-caset: TC01_to_test-getBank_operation
-    • adressen är nu : http://thomas-bayer.com/axis2/services/BLZService 
-    • ändra till : http://localhost:8080/BLZLocalService 
+Gå till bank-projektet och test ‘55010111’<p>
+*  öppna första test-caset: TC01_to_test-getBank_operation
+*  adressen är nu : http://thomas-bayer.com/axis2/services/BLZService 
+*  ändra till : http://localhost:8080/BLZLocalService 
 
-Din mockservice, öppna upp den så ser du att den ‘kör på 8088’ 
+Din mockservice, öppna upp den så ser du att den ‘kör på 8088’ <p>
 - se vänstra nedre hörnet i  SoapUI
 
-Den nya adressen blir : http://localhost:8080/BLZLocalService
+Den nya adressen blir : http://localhost:8080/BLZLocalService<p>
 stoppa och starta
 
-Välj ditt ‘Banking-Project’
-    • välj BLZServiceSOAP11Binding, dbl-klicka
-    • Välj ‘Service Endpoints’
-    • Lägg till ny endpoint : http://localhost:8080/BLZLocalService 
+Välj ditt ‘Banking-Project’<p>
+* Välj BLZServiceSOAP11Binding, dbl-klicka
+* Välj ‘Service Endpoints’
+* Lägg till ny endpoint : http://localhost:8080/BLZLocalService 
 
-Gå sen till test-case: nu har du en drop-down för dina Endpoints.
+Gå sen till test-case: nu har du en drop-down för dina Endpoints.<p>
 Du ser den ‘riktiga’ endpointen och mock-tjänsten.
 
 Du kan bara skapa ett SOAP-project om du har en WSDL-fil (tror jag just nu, det kanske kommer mera info senare)
@@ -147,12 +151,16 @@ Du kan bara skapa ett SOAP-project om du har en WSDL-fil (tror jag just nu, det 
 
 
 **Section 5: Assertions**
+
 Ch 17: Introduction to Xpath (XML Path)  Expressions. (bra genomgång av xpath)
 XPath hämtar information från ett XML-dokument,  ‘Used to extract content from XML Document’
 extra om ‘XPath Syntax’ → 
-    • https://www.w3schools.com/xml/xpath_syntax.asp 
-    • https://www.w3schools.com/xml/xpath_examples.asp
+
+* https://www.w3schools.com/xml/xpath_syntax.asp 
+* https://www.w3schools.com/xml/xpath_examples.asp
+
 exempel : sen är det JavaScript exempel på w3schools-sidan (JS är aningen hårigt)
+
 `<?xml version="1.0" encoding="UTF-8"?>`
 
 `<bookstore>`
@@ -197,6 +205,7 @@ Hans exempel utgår ifrån <Employee> , han vill hämta ut <FullName>
 
 
 **Section 5: ch 18. ‘Writing our first assertion’**
+
 öppna upp test-caset ‘SOAP-request’ : 55010111
 Du ser:
     1. request-window
@@ -214,6 +223,7 @@ Du ser:
             4. möjligt att sen clona dessa ‘assertions’
 
 **Section 5: ch 19. ‘Working with advanced assertions’**
+
 den endpoint han utgår ifrån fungerar inte:  
 http://www.webservicex.net/medicareSupplier.asmx?WSDL
 starta upp soap-service tjänsten 
@@ -221,6 +231,7 @@ på min maskin : /home/ingimar/Documents/UDEMY-SoapUI-Tutorials/test-server-udem
 → soap-services-1.0.0.jar ( java -jar soap-services-1.0.0.jar ) 
 
 **Section 5: ch 20. ‘Assertions – Compliance, Status & Standards’**
+
     1. öppna 55010111 , gå till Assertions, välj PLUS
         1. ‘Compliance, Status & Standards’
         2. välj: ‘SOAP Response’ - denna ska komma först av alla dina tester
@@ -231,6 +242,7 @@ på min maskin : /home/ingimar/Documents/UDEMY-SoapUI-Tutorials/test-server-udem
 
 
 **Section 5: ch 21. ‘Xquery Assertion’**
+
 https://www.w3schools.com/xml/xquery_intro.asp
         ◦ What is Xquery?
             ▪ XQuery is to XML what SQL is to databases.
@@ -246,7 +258,8 @@ Medicare Supplier Service
 Tryck på projektet : ‘Add WSDL’
 Välj sen ‘GetSupplierByZIPCode’ → öppna request → tryck på ‘submit’
 <web:zip>75070</web:zip>
-Skapa en testsuite- skapa test:
+
+**Skapa en testsuite- skapa test:** <p>
     1. Addar en ‘Assertion’ ; Välj property content ; Xquery-match
     2. tryck på ‘Declare’
         1. mata in följande kod (OBS 1st mellanslag före ‘return’ på rad 5!)
@@ -261,6 +274,7 @@ Skapa en testsuite- skapa test:
         2. han ändrar sen rad 5 ovan ; <zip> { --- } </zip>
             1. elementet zip, start-och-slut, samt ‘måsvingen’
             2. return <zip> {data($supplier/ns1:ZipPlus4/text())} </zip>
+
 `<zipcodes>`
   `<zip>75070</zip>`
   `<zip>75070</zip>`
@@ -275,27 +289,33 @@ Skapa en testsuite- skapa test:
   `<zip>75070</zip>`
   `<zip>75070</zip>`
 `</zipcodes>`
-Section 5: ch 22. ‘Handling CDATA – Using XPath and Groovy’
-från w3schools.com “ A CDATA section contains text that will NOT be parsed by a parser “
-‘The term CDATA, meaning character data’ från wikipedia 
-I hans soap-service tjänst : Airport Service
-    • Endpoint: http://localhost:8080/services/airportService
-    • WSDL: http://localhost:8080/services/airportService?wsdl 
 
-använd WSDL:n
-request med → <web:airportCode>LHR</web:airportCode> 
+**Section 5: ch 22. ‘Handling CDATA – Using XPath and Groovy’**
+
+från w3schools.com “ A CDATA section contains text that will NOT be parsed by a parser “
+
+‘The term CDATA, meaning character data’ från wikipedia 
+
+I hans soap-service tjänst : Airport Service
+* Endpoint: http://localhost:8080/services/airportService
+* WSDL: http://localhost:8080/services/airportService?wsdl 
+
+använd WSDL:n <p>
+request med → `<web:airportCode>LHR</web:airportCode> `
 när du skickar in denna request så får du tillbaka en CDATA-tag
+
 → <![CDATA[ --- ]]>
 här kommer ‘Rå-data’ I det här fallet en HTML-tabell.
 För att komma åt data inne i CDATA måste man använda Groovy (https://en.wikipedia.org/wiki/Apache_Groovy) 
 
-högerklicka på request och välj ‘add to testcase’
-- skapa testsuite och testcase (TC_Cdata_Test-1)
-- pop-up, klicka på OK
-- lägg till en assertion, välj property content, välj Xpath-match, klicka declare
-- vi ska hämta ut allt I CDATA ( finns I  taggen →<getAirportInformationByAirportCodeResult> )
+**högerklicka på request och välj ‘add to testcase’**
 
-Assertion:
+* - skapa testsuite och testcase (TC_Cdata_Test-1)
+* - pop-up, klicka på OK
+* - lägg till en assertion, välj property content, välj Xpath-match, klicka declare
+* - vi ska hämta ut allt I CDATA ( finns I  taggen →<getAirportInformationByAirportCodeResult> )
+
+Assertion: <p>
 declare namespace soap='http://schemas.xmlsoap.org/soap/envelope/';
 declare namespace ns1='http://www.webserviceX.NET';
 //ns1:getAirportInformationByAirportCodeResponse/ns1:getAirportInformationByAirportCodeResult/text() 
@@ -304,119 +324,106 @@ tryck sen på ‘select from current’
 
 
 
+***
+# From WIKIPEDIA
 
 https://sv.wikipedia.org/wiki/SOAP
+
   “ SOAP är en dataterm och avser ett protokoll för utbyte av information i decentraliserade och distribuerade miljöer. SOAP är XML-baserat. Det kan användas tillsammans med flera protokoll, men vanligast är att det används tillsammans med HTTP. 
 Tidigare var SOAP en akronym för Simple Object Access Protocol, men sedan version 1.2 är namnet inte längre en akronym. 
 Tillsammans med UDDI och WSDL är SOAP en av de tre grundstenarna för web services. SOAP är standardiserat av W3C[1] och mycket brett använt på alla plattformar. “ 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+***
 
 https://www.w3schools.com/xml/xml_soap.asp
 
-wsdl-fil
-This XML file does not appear to have any style information associated with it. The document tree is shown below.
-<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://thomas-bayer.com/blz/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://thomas-bayer.com/blz/">
-<wsdl:documentation>BLZService</wsdl:documentation>
-<wsdl:types>
-<xsd:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://thomas-bayer.com/blz/">
-<xsd:element name="getBank" type="tns:getBankType"/>
-<xsd:element name="getBankResponse" type="tns:getBankResponseType"/>
-<xsd:complexType name="getBankType">
-<xsd:sequence>
-<xsd:element name="blz" type="xsd:string"/>
-</xsd:sequence>
-</xsd:complexType>
-<xsd:complexType name="getBankResponseType">
-<xsd:sequence>
-<xsd:element name="details" type="tns:detailsType"/>
-</xsd:sequence>
-</xsd:complexType>
-<xsd:complexType name="detailsType">
-<xsd:sequence>
-<xsd:element minOccurs="0" name="bezeichnung" type="xsd:string"/>
-<xsd:element minOccurs="0" name="bic" type="xsd:string"/>
-<xsd:element minOccurs="0" name="ort" type="xsd:string"/>
-<xsd:element minOccurs="0" name="plz" type="xsd:string"/>
-</xsd:sequence>
-</xsd:complexType>
-</xsd:schema>
-</wsdl:types>
-<wsdl:message name="getBank">
-<wsdl:part name="parameters" element="tns:getBank"/>
-</wsdl:message>
-<wsdl:message name="getBankResponse">
-<wsdl:part name="parameters" element="tns:getBankResponse"/>
-</wsdl:message>
-<wsdl:portType name="BLZServicePortType">
-<wsdl:operation name="getBank">
-<wsdl:input message="tns:getBank"/>
-<wsdl:output message="tns:getBankResponse" wsaw:Action="http://thomas-bayer.com/blz/BLZService/getBankResponse"/>
-</wsdl:operation>
-</wsdl:portType>
-<wsdl:binding name="BLZServiceSOAP11Binding" type="tns:BLZServicePortType">
-<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-<wsdl:operation name="getBank">
-<soap:operation style="document" soapAction=""/>
-<wsdl:input>
-<soap:body use="literal"/>
-</wsdl:input>
-<wsdl:output>
-<soap:body use="literal"/>
-</wsdl:output>
-</wsdl:operation>
-</wsdl:binding>
-<wsdl:binding name="BLZServiceSOAP12Binding" type="tns:BLZServicePortType">
-<soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-<wsdl:operation name="getBank">
-<soap12:operation style="document" soapAction=""/>
-<wsdl:input>
-<soap12:body use="literal"/>
-</wsdl:input>
-<wsdl:output>
-<soap12:body use="literal"/>
-</wsdl:output>
-</wsdl:operation>
-</wsdl:binding>
-<wsdl:binding name="BLZServiceHttpBinding" type="tns:BLZServicePortType">
-<http:binding verb="POST"/>
-<wsdl:operation name="getBank">
-<http:operation location="BLZService/getBank"/>
-<wsdl:input>
-<mime:content part="getBank" type="text/xml"/>
-</wsdl:input>
-<wsdl:output>
-<mime:content part="getBank" type="text/xml"/>
-</wsdl:output>
-</wsdl:operation>
-</wsdl:binding>
-<wsdl:service name="BLZService">
-<wsdl:port name="BLZServiceSOAP11port_http" binding="tns:BLZServiceSOAP11Binding">
-<soap:address location="http://thomas-bayer.com/axis2/services/BLZService"/>
-</wsdl:port>
-<wsdl:port name="BLZServiceSOAP12port_http" binding="tns:BLZServiceSOAP12Binding">
-<soap12:address location="http://thomas-bayer.com/axis2/services/BLZService"/>
-</wsdl:port>
-<wsdl:port name="BLZServiceHttpport" binding="tns:BLZServiceHttpBinding">
-<http:address location="http://thomas-bayer.com/axis2/services/BLZService"/>
-</wsdl:port>
-</wsdl:service>
-</wsdl:definitions>
+**wsdl-fil** <p>
+This XML file does not appear to have any style information associated with it.
+ The document tree is shown below.
+
+`<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://thomas-bayer.com/blz/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://thomas-bayer.com/blz/">`
+`<wsdl:documentation>BLZService</wsdl:documentation>`
+`<wsdl:types>`
+`<xsd:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://thomas-bayer.com/blz/">`
+`<xsd:element name="getBank" type="tns:getBankType"/>`
+`<xsd:element name="getBankResponse" type="tns:getBankResponseType"/>`
+`<xsd:complexType name="getBankType">`
+`<xsd:sequence>`
+`<xsd:element name="blz" type="xsd:string"/>`
+`</xsd:sequence>`
+`</xsd:complexType>`
+`<xsd:complexType name="getBankResponseType">`
+`<xsd:sequence>`
+`<xsd:element name="details" type="tns:detailsType"/>`
+`</xsd:sequence>`
+`</xsd:complexType>`
+`<xsd:complexType name="detailsType">`
+`<xsd:sequence>`
+`<xsd:element minOccurs="0" name="bezeichnung" type="xsd:string"/>`
+`<xsd:element minOccurs="0" name="bic" type="xsd:string"/>`
+`<xsd:element minOccurs="0" name="ort" type="xsd:string"/>`
+`<xsd:element minOccurs="0" name="plz" type="xsd:string"/>`
+`</xsd:sequence>`
+`</xsd:complexType>`
+`</xsd:schema>`
+`</wsdl:types>`
+`<wsdl:message name="getBank">`
+`<wsdl:part name="parameters" element="tns:getBank"/>`
+`</wsdl:message>`
+`<wsdl:message name="getBankResponse">`
+`<wsdl:part name="parameters" element="tns:getBankResponse"/>`
+`</wsdl:message>`
+`<wsdl:portType name="BLZServicePortType">`
+`<wsdl:operation name="getBank">`
+`<wsdl:input message="tns:getBank"/>`
+`<wsdl:output message="tns:getBankResponse" wsaw:Action="http://thomas-bayer.com/blz/BLZService/getBankResponse"/>`
+`</wsdl:operation>`
+`</wsdl:portType>`
+`<wsdl:binding name="BLZServiceSOAP11Binding" type="tns:BLZServicePortType">`
+`<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>`
+`<wsdl:operation name="getBank">`
+`<soap:operation style="document" soapAction=""/>`
+`<wsdl:input>`
+`<soap:body use="literal"/>`
+`</wsdl:input>`
+`<wsdl:output>`
+`<soap:body use="literal"/>`
+`</wsdl:output>`
+`</wsdl:operation>`
+`</wsdl:binding>`
+`<wsdl:binding name="BLZServiceSOAP12Binding" type="tns:BLZServicePortType">`
+`<soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>`
+`<wsdl:operation name="getBank">`
+`<soap12:operation style="document" soapAction=""/>`
+`<wsdl:input>`
+`<soap12:body use="literal"/>`
+`</wsdl:input>`
+`<wsdl:output>`
+`<soap12:body use="literal"/>`
+`</wsdl:output>`
+`</wsdl:operation>`
+`</wsdl:binding>`
+`<wsdl:binding name="BLZServiceHttpBinding" type="tns:BLZServicePortType">`
+`<http:binding verb="POST"/>`
+`<wsdl:operation name="getBank">`
+`<http:operation location="BLZService/getBank"/>`
+`<wsdl:input>`
+`<mime:content part="getBank" type="text/xml"/>`
+`</wsdl:input>`
+`<wsdl:output>`
+`<mime:content part="getBank" type="text/xml"/>`
+`</wsdl:output>`
+`</wsdl:operation>`
+`</wsdl:binding>`
+`<wsdl:service name="BLZService">`
+`<wsdl:port name="BLZServiceSOAP11port_http" binding="tns:BLZServiceSOAP11Binding">`
+`<soap:address location="http://thomas-bayer.com/axis2/services/BLZService"/>`
+`</wsdl:port>`
+`<wsdl:port name="BLZServiceSOAP12port_http" binding="tns:BLZServiceSOAP12Binding">`
+`<soap12:address location="http://thomas-bayer.com/axis2/services/BLZService"/>`
+`</wsdl:port>`
+`<wsdl:port name="BLZServiceHttpport" binding="tns:BLZServiceHttpBinding">`
+`<http:address location="http://thomas-bayer.com/axis2/services/BLZService"/>`
+`</wsdl:port>`
+`</wsdl:service>`
+`</wsdl:definitions>`
