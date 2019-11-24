@@ -2,9 +2,7 @@
 
 1. Starta komandotolken
 2. cmd
-3. gå in i katalogen som 
-4. cd Documents\Utbildning\udemy-soap_ui-kurs   
-5. java -jar soap-services-1.0.0.jar
+3. java -jar Documents\Utbildning\udemy-soap_ui-kurs\soap-services-1.0.0.jar 
 
 när servern startar så ska den avsluta med följande <p>
 
